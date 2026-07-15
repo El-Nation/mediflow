@@ -1,144 +1,80 @@
-# Mediflow — Hospital Management System
+# 🏥 Mediflow — Modern Healthcare Management System
 
-A professional, role-based Hospital Patient Management and Medication Scheduling System built with HTML, CSS, JavaScript, and PHP.
+Mediflow is a secure, role-based hospital management platform built for modern healthcare operations. It streamlines patient records, medication scheduling, staff oversight, and audit tracking — all in one system.
 
----
-
-## 📁 Project Structure
-
-```
-medicore/
-├── index.html          ← Main entry point (open this in a browser)
-├── css/
-│   └── style.css       ← All styles and design tokens
-├── js/
-│   └── app.js          ← All frontend logic (state, rendering, auth)
-├── php/
-│   ├── auth.php        ← Login / logout / session management
-│   ├── patients.php    ← Patient CRUD API
-│   ├── staff.php       ← Nurse & Doctor management API
-│   └── mar.php         ← MAR records & Audit log API
-└── README.md           ← This file
-```
+🔗 **Live Demo:** [mediflow.eghedev.com](https://mediflow.eghedev.com)
 
 ---
 
-## 🚀 Quick Start (Frontend Only)
+## 🚀 Features
 
-Just open `index.html` in any modern browser — no server needed.
-
-### Demo Accounts
-
-| Username | Password  | Role              |
-|----------|-----------|-------------------|
-| admin    | admin123  | Super Administrator |
-| doctor   | doc123    | Doctor            |
-| nurse    | nurse123  | Nurse             |
+- 🔐 **Role-Based Access Control** — Admin, Doctor, and Nurse roles with separate dashboards
+- 👨‍⚕️ **Patient Management** — Add, edit, and track patient records and admission history
+- 💊 **Medication Scheduling** — Schedule and administer medications with time-based reminders
+- 🩺 **Doctor & Nurse Management** — Staff profiles, departments, qualifications and employment status
+- 📋 **MAR (Medication Administration Records)** — Full drug tracking per patient
+- 📊 **Audit & Activity Logs** — Track every action performed in the system
+- 🔔 **Notifications** — Real-time alerts for staff
 
 ---
 
-## 🛠️ Full Stack Setup (with PHP Backend)
+## 🛠️ Tech Stack
 
-### Requirements
-- PHP 7.4+ or 8.x
-- A web server: Apache (XAMPP/WAMP) or Nginx
-- MySQL/MariaDB (for production DB)
+| Layer | Technology |
+|-------|-----------|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | PHP |
+| Database | MySQL |
+| Server | Apache (XAMPP) |
 
-### Steps
+---
 
-1. **Copy the project** to your web server's root:
-   - XAMPP: `C:/xampp/htdocs/medicore/`
-   - Linux: `/var/www/html/medicore/`
+## 🗄️ Database Setup
 
-2. **Start Apache** (and MySQL if using a database).
+1. Import `mediflow.sql` into your MySQL database via phpMyAdmin
+2. Update your DB credentials in `php/config.php`
 
-3. **Open in browser**: `http://localhost/medicore/`
-
-4. **Connect the JS to PHP** — in `js/app.js`, replace the demo login function with a `fetch()` call to `php/auth.php`:
-
-```javascript
-async function doLogin() {
-  const res = await fetch('php/auth.php?action=login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      username: document.getElementById('login-user').value,
-      password: document.getElementById('login-pass').value,
-    })
-  });
-  const data = await res.json();
-  if (data.success) {
-    state.role = data.role;
-    state.user = { name: data.name, initials: data.initials };
-    showApp();
-  } else {
-    document.getElementById('login-alert').style.display = 'block';
-  }
-}
-```
-
-5. **Database** — Create a MySQL database and replace the demo `$patients`, `$nurses`, `$doctors` arrays in the PHP files with real PDO queries. Example schema:
-
-```sql
-CREATE TABLE patients (
-  id          INT AUTO_INCREMENT PRIMARY KEY,
-  name        VARCHAR(100) NOT NULL,
-  dob         DATE,
-  address     TEXT,
-  email       VARCHAR(150),
-  reason      TEXT,
-  history     TEXT,
-  meds        TEXT,
-  times       JSON,
-  kin_name    VARCHAR(100),
-  kin_info    VARCHAR(200),
-  created_by  VARCHAR(100),
-  status      ENUM('Admitted','Critical','Recovering','Stable') DEFAULT 'Admitted',
-  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+```php
+$host = 'localhost';
+$dbname = 'mediflow';
+$username = 'root';
+$password = '';
 ```
 
 ---
 
-## 🔐 Role Permissions
+## ⚙️ Installation
 
-| Feature                  | Super Admin | Doctor | Nurse |
-|--------------------------|:-----------:|:------:|:-----:|
-| View Dashboard           | ✅          | ✅     | ✅    |
-| Create Patient Profile   | ✅          | ✅     | ✅    |
-| Edit Patient Profile     | ✅          | ✅     | ❌    |
-| Delete Patient Profile   | ✅          | ✅     | ❌    |
-| View Medication Schedule | ✅          | ✅     | ✅    |
-| Update MAR Records       | ✅          | ✅     | ✅    |
-| Create Nurse Profile     | ✅          | ✅     | ❌    |
-| Delete Nurse Profile     | ✅          | ❌     | ❌    |
-| Create Doctor Profile    | ✅          | ❌     | ❌    |
-| Delete Doctor Profile    | ✅          | ❌     | ❌    |
-| View Audit Logs          | ✅          | ❌     | ❌    |
+```bash
+# Clone the repository
+git clone https://github.com/El-Nation/mediflow.git
 
----
+# Move to your htdocs folder
+cp -r mediflow /xampp/htdocs/
 
-## 💊 Medication Schedule Time Blocks
+# Import the database
+# Open phpMyAdmin → Create DB → Import mediflow.sql
 
-| Block         | Time Range       |
-|---------------|-----------------|
-| Morning       | 8:00 AM – 12:00 PM |
-| Afternoon     | 12:00 PM – 4:00 PM |
-| Evening       | 4:00 PM – 8:00 PM  |
-| Night         | 8:00 PM – 12:00 AM |
-| Overnight     | 12:00 AM – 7:59 AM |
-
-The active shift is automatically highlighted when a nurse logs in.
+# Visit in browser
+http://localhost/mediflow
+```
 
 ---
 
-## 📝 Notes
+## 👤 Default Login
 
-- This is a **demo system** with in-memory data. Refreshing the page resets the data.
-- For production, all PHP endpoints include proper session guards, role checks, and input sanitization.
-- Passwords are hashed with `password_hash()` in `php/auth.php`.
-- Replace demo arrays with real PDO/MySQL queries for a fully persistent system.
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@mediflow.com | admin123 |
 
 ---
 
-© 2025 MediCore HMS. All rights reserved.
+## 📸 Screenshots
+
+> Dashboard showing patient records, staff management and medication scheduling.
+
+---
+
+## 👨‍💻 Developer
+
+Built by **El-Nation** — [github.com/El-Nation](https://github.com/El-Nation)
